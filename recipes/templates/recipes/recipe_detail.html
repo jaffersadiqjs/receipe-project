@@ -1,0 +1,24 @@
+{% extends 'recipes/base.html' %}
+{% block title %}{{ recipe.title }}{% endblock %}
+{% block content %}
+  <article class="card">
+    {% if recipe.image %}
+      <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}">
+    {% endif %}
+    <h2>{{ recipe.title }}</h2>
+    <p>By {{ recipe.author.username }} {% if recipe.category %} • {{ recipe.category.name }}{% endif %}</p>
+
+    <h3>Ingredients</h3>
+    <pre>{{ recipe.ingredients }}</pre>
+
+    <h3>Steps</h3>
+    <pre>{{ recipe.steps }}</pre>
+
+    {% if user == recipe.author %}
+      <p>
+        <a href="{% url 'recipes:recipe-edit' recipe.pk %}">Edit</a> |
+        <a href="{% url 'recipes:recipe-delete' recipe.pk %}">Delete</a>
+      </p>
+    {% endif %}
+  </article>
+{% endblock %}

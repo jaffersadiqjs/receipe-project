@@ -1,0 +1,10 @@
+{% extends 'recipes/base.html' %}
+{% block title %}{% if object %}Edit Recipe{% else %}Submit Recipe{% endif %}{% endblock %}
+{% block content %}
+  <h2>{% if object %}Edit Recipe{% else %}Submit Recipe{% endif %}</h2>
+  <form method="post" enctype="multipart/form-data" class="form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+  </form>
+{% endblock %}
